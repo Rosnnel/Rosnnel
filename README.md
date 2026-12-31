@@ -1,14 +1,18 @@
 # Rosnnel Moncada
 
-Diseño procesadores RISC-V y sistemas digitales en Verilog para su implementación en FPGA. En agosto de 2025 inicié el desarrollo de RoSCore con el propósito de estudiar la relación entre las instrucciones que conforman un programa y los circuitos que intervienen en su ejecución.
+Diseño procesadores RISC-V y sistemas digitales en Verilog para su implementación en FPGA. Me interesa estudiar cómo influyen el conjunto de instrucciones, la organización del procesador y la interconexión de los periféricos en la ejecución de un programa.
 
 ## [RoSCore V7.03](https://github.com/Rosnnel/RoSCore)
 
-RoSCore es un procesador RISC-V parametrizable y configurable que permite explorar la arquitectura de computadores. Con una misma descripción en Verilog se puede implementar un núcleo de 32 bits con una o dos vías de ejecución y estudiar en qué condiciones dos instrucciones se pueden ejecutar simultáneamente. En la [etapa de decodificación](https://github.com/Rosnnel/RoSCore/blob/v7.03/rtl/Core/ROSCoreRV32IDualIssue.v#L508-L554) se puede observar cómo se identifica si una instrucción requiere el resultado de la anterior.
+RoSCore es un procesador RISC-V parametrizable y configurable que permite explorar la arquitectura de computadores. Sobre el conjunto base RV32I se pueden habilitar de manera independiente las extensiones **M** para multiplicación y división, **Zba** para el cálculo de direcciones y **Zbb** para la manipulación de bits.
+
+El núcleo de 32 bits cuenta con cuatro etapas y una o dos vías de ejecución. Sus [dieciséis configuraciones](https://github.com/Rosnnel/RoSCore/tree/main/configs) permiten estudiar tanto el efecto de habilitar una extensión como el de ejecutar dos instrucciones en un mismo ciclo de reloj.
 
 ## [RoSoC V7.03](https://github.com/Rosnnel/RoSoC)
 
-RoSoC es un sistema de interconexión de unidades funcionales que permite integrar RoSCore con memorias, periféricos y unidades de procesamiento de señales en una misma FPGA. Al ejecutar un programa se puede seguir una transferencia desde que el procesador genera la [dirección de un registro](https://github.com/Rosnnel/RoSoC/blob/v7.03/rtl/Bus/RoSoC_V7_MemoryMap.vh#L29-L30) hasta que se modifica el estado de los pines de un puerto digital.
+RoSoC es un sistema de interconexión de unidades funcionales que integra RoSCore con las memorias y los periféricos en una misma FPGA. Dispone de un puerto GPIO de 16 bits, dos temporizadores, seis salidas PWM, dos interfaces UART, una SPI y una I²C.
+
+Para la adquisición y el procesamiento de señales se incluyen una interfaz para un conversor analógico a digital externo de 12 bits, un filtro CIC y una unidad de multiplicación y acumulación. En el [mapa de memoria](https://github.com/Rosnnel/RoSoC/blob/main/rtl/Bus/RoSoC_V7_MemoryMap.vh) se pueden consultar los registros mediante los cuales el programa accede a cada unidad.
 
 ## [ANN Modular](https://github.com/Rosnnel/ANN-Modular-Verilog)
 
@@ -16,7 +20,9 @@ ANN Modular es una arquitectura de red neuronal artificial descrita en Verilog q
 
 ## [Portafolio de proyectos](https://github.com/Rosnnel/Portafolio)
 
-En el portafolio reuní los desarrollos en control digital, procesamiento de señales y sistemas embebidos. También se pueden consultar las versiones de [RoSCore](https://github.com/Rosnnel/RoSCore/blob/main/HISTORIA.md) y [RoSoC](https://github.com/Rosnnel/RoSoC/blob/main/HISTORIA.md) y examinar las señales de simulación en [RoSoC IDE](https://github.com/Rosnnel/rosoc-ide).
+En el portafolio reuní los desarrollos en control digital, procesamiento de señales y sistemas embebidos. En [RoSoC IDE](https://github.com/Rosnnel/rosoc-ide) se pueden observar las señales obtenidas en las simulaciones.
+
+Inicié el desarrollo de RoSCore en agosto de 2025. Las versiones anteriores del [procesador](https://github.com/Rosnnel/RoSCore/blob/main/HISTORIA.md) y del [sistema](https://github.com/Rosnnel/RoSoC/blob/main/HISTORIA.md) se pueden consultar en sus respectivas cronologías.
 
 ---
 

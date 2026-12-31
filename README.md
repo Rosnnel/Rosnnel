@@ -1,18 +1,20 @@
 # Rosnnel Moncada
 
-En agosto de 2025 inicié el diseño de RoSCore, un microprocesador RISC-V descrito en Verilog. Una de las razones por las que me interesa implementar estos sistemas en FPGA es la posibilidad de relacionar cada instrucción de un programa con el circuito que la ejecuta.
+Al estudiar el funcionamiento de un sistema digital me interesa relacionar lo que se escribe en un programa con lo que ocurre en el circuito que lo ejecuta. Si se utilizan dos sumas para calcular el promedio de tres muestras, por ejemplo, el resultado de la primera es uno de los datos que se requieren para efectuar la segunda. Para establecer en qué momento se puede realizar cada operación es necesario conocer cómo está organizado el circuito.
+
+En agosto de 2025 inicié el desarrollo de RoSCore. Para describir los circuitos utilizo Verilog, lo cual me permite observar sus señales internas en simulación y posteriormente implementarlos en dispositivos de lógica programable (FPGA).
 
 ## [RoSCore V7.03](https://github.com/Rosnnel/RoSCore) · Procesador RISC-V configurable
 
-El procesador cuenta con cuatro etapas y se puede configurar con una o dos vías de ejecución. Al incorporar la segunda vía es posible realizar dos sumas en un mismo ciclo de reloj. Si la segunda suma requiere el resultado de la primera, el procesador [detecta esta dependencia](https://github.com/Rosnnel/RoSCore/blob/v7.03/rtl/Core/ROSCoreRV32IDualIssue.v#L508-L554) y emite inicialmente una sola instrucción.
+Un procesador es un circuito que interpreta y ejecuta las instrucciones de un programa. Al modificar el programa se pueden realizar operaciones diferentes sobre los mismos datos. En RoSCore se puede observar cuándo se ejecutan dos sumas en un mismo ciclo de reloj y qué ocurre cuando la segunda [requiere el resultado de la primera](https://github.com/Rosnnel/RoSCore/blob/v7.03/rtl/Core/ROSCoreRV32IDualIssue.v#L508-L554).
 
 ## [RoSoC V7.03](https://github.com/Rosnnel/RoSoC) · Sistema basado en RoSCore
 
-Al integrar el procesador con las memorias y los periféricos se puede seguir el efecto de una instrucción sobre un pin de la FPGA. Para configurar el pin como salida y posteriormente escribir un dato en él se ejecutan dos instrucciones `sw`. La [dirección de escritura](https://github.com/Rosnnel/RoSoC/blob/v7.03/rtl/Bus/RoSoC_V7_MemoryMap.vh#L29-L30) determina cuál de los dos registros del puerto se modifica.
+Para adquirir una medida o encender un indicador se requiere comunicar el procesador con el exterior. En RoSoC integré el procesador, las memorias y los circuitos de entrada y salida en un mismo dispositivo, conformando un sistema en un chip (SoC). En el ejemplo del puerto digital, la [dirección de escritura](https://github.com/Rosnnel/RoSoC/blob/v7.03/rtl/Bus/RoSoC_V7_MemoryMap.vh#L29-L30) determina si se configura el puerto o se modifica el dato de salida.
 
 ## [ANN modular en Verilog](https://github.com/Rosnnel/ANN-Modular-Verilog) · Red neuronal artificial
 
-Cada una de las diez neuronas de la capa oculta recibe las mismas cinco entradas. Como los productos de las entradas por sus respectivos pesos son independientes, las cincuenta multiplicaciones se realizan simultáneamente. En el [banco de pruebas](https://github.com/Rosnnel/ANN-Modular-Verilog/blob/f10e8b5692450dd8934fbbd323ad3e40765537e4/sim/ANNController_TB.sv#L39-L62) se comprueba que la salida se actualiza diez ciclos de reloj después de aceptar una muestra.
+Para determinar si una variable se aproxima a un valor de referencia interesa conocer también sus valores anteriores. En la red neuronal que describí en Verilog se conservan cinco datos que se suministran a diez neuronas. Como cada una multiplica las entradas por sus respectivos pesos, se pueden realizar cincuenta productos en paralelo. En el [banco de pruebas](https://github.com/Rosnnel/ANN-Modular-Verilog/blob/f10e8b5692450dd8934fbbd323ad3e40765537e4/sim/ANNController_TB.sv#L39-L62) se comprueba que la salida se actualiza diez ciclos de reloj después de aceptar una muestra.
 
 ## [Portafolio de proyectos](https://github.com/Rosnnel/Portafolio)
 
